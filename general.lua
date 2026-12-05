@@ -86,11 +86,21 @@ hl.on("window.open", function(window)
   local path = exe:read("l") or ""
   exe:close()
 
-  if path:find("/target/debug/", 1, true) then
-    hl.dispatch(hl.dsp.window.float({
-      action = "enable",
-      window = window
-    }))
+  if HOST_NAME == "Desktop-Tim" and path:find("/target/debug/", 1, true) then
+    -- Move to the Acer monitor if it's connected, otherwise float
+    local workspace = hl.get_active_workspace("desc:Acer Technologies SA240Y T92EE0012410")
+    if workspace then
+      hl.dispatch(hl.dsp.window.move({
+        workspace = workspace.id,
+        window = window,
+        follow = false
+      }))
+    else
+      hl.dispatch(hl.dsp.window.float({
+        action = "enable",
+        window = window
+      }))
+    end
   end
 end)
 
