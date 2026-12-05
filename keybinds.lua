@@ -223,7 +223,7 @@ hl.bind("SUPER + O", hl.dsp.exec_cmd("obsidian"), {
 hl.bind("SUPER + T", ExecOrFocus("class:^(vesktop)$", "vesktop"), {
   description = "App: Vesktop"
 })
-hl.bind("SUPER + Escape", hl.dsp.exec_cmd("plasma-systemmonitor"), {
+hl.bind("CTRL + SHIFT + Escape", hl.dsp.exec_cmd("plasma-systemmonitor"), {
   description = "App: System Monitor"
 })
 
