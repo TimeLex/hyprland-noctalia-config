@@ -249,9 +249,28 @@ end, {
 
 -- ====== Special Keys ======
 
-hl.bind("Print", hl.dsp.exec_cmd("noctalia msg screenshot-annotate"))
-hl.bind("SHIFT + Print", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
-hl.bind("CTRL + Print", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"))
+-- The software cursor (cursor.no_hardware_cursors) is baked into every frame,
+-- so hide it briefly while the screenshot is captured. Screen shares still
+-- show the cursor.
+---@param cmd string
+local function screenshot_without_cursor(cmd, end_timeout)
+  end_timeout = end_timeout or 100
+
+  return function()
+    hl.config({ cursor = { invisible = true } })
+    -- Give Hyprland time to render a frame without the cursor before capturing
+    hl.timer(function()
+      hl.exec_cmd(cmd)
+      hl.timer(function()
+        hl.config({ cursor = { invisible = false } })
+      end, { timeout = end_timeout, type = "oneshot" })
+    end, { timeout = 100, type = "oneshot" })
+  end
+end
+
+hl.bind("Print", screenshot_without_cursor("noctalia msg screenshot-annotate", 1500))
+hl.bind("SHIFT + Print", screenshot_without_cursor("noctalia msg screenshot-region"))
+hl.bind("CTRL + Print", screenshot_without_cursor("noctalia msg screenshot-fullscreen"))
 
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("noctalia msg brightness-up || brightnessctl s 5%+"), {
   locked = true,
