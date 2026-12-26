@@ -271,6 +271,7 @@ end
 hl.bind("Print", screenshot_without_cursor("noctalia msg screenshot-annotate", 1500))
 hl.bind("SHIFT + Print", screenshot_without_cursor("noctalia msg screenshot-region"))
 hl.bind("CTRL + Print", screenshot_without_cursor("noctalia msg screenshot-fullscreen"))
+hl.bind("CTRL + SHIFT + Print", screenshot_without_cursor("noctalia msg screenshot-window"))
 
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("noctalia msg brightness-up || brightnessctl s 5%+"), {
   locked = true,
