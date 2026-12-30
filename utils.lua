@@ -60,6 +60,8 @@ hl.on("monitor.focused", function(monitor)
   end
 end)
 
+-- Swaps the workspaces of the two monitors. The cursor (and focus) moves along
+-- to the other monitor, keeping its relative position.
 function SwapMonitors()
   local monitor1, monitor2 = lastMonitors[1], lastMonitors[2]
 
@@ -68,10 +70,31 @@ function SwapMonitors()
     return
   end
 
+  -- Read the cursor position before the swap, in case the swap warps it.
+  -- Monitor width/height are in pixels, so divide by the scale to get layout
+  -- coordinates.
+  local source, target = hl.get_monitor_at_cursor(), hl.get_monitor(monitor2)
+  local pos = hl.get_cursor_pos()
+  local relX, relY = 0.5, 0.5
+  if source ~= nil and pos ~= nil then
+    relX = (pos.x - source.x) / (source.width / source.scale)
+    relY = (pos.y - source.y) / (source.height / source.scale)
+  end
+
   hl.dispatch(hl.dsp.workspace.swap_monitors({
     monitor1 = monitor1,
     monitor2 = monitor2,
   }))
+
+  if target ~= nil then
+    hl.dispatch(hl.dsp.focus({
+      monitor = monitor2
+    }))
+    hl.dispatch(hl.dsp.cursor.move({
+      x = math.floor(target.x + relX * target.width / target.scale),
+      y = math.floor(target.y + relY * target.height / target.scale)
+    }))
+  end
 end
 
 -- ZOOM

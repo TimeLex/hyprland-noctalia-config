@@ -55,7 +55,7 @@ It is very tailored to my personal needs, so you probably don't want to use it d
 
 Desktop only:
 
-- `KP_Home (Numpad 7)`: swap workspaces between the two most recently focused monitors
+- `KP_Home (Numpad 7)`: swap workspaces between the two most recently focused monitors (the cursor moves along)
 - `KP_Left (Numpad 4)`: previous track
 - `KP_Begin (Numpad 5)`: play/pause
 - `KP_Right (Numpad 6)`: next track
