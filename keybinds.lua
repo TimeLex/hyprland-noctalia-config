@@ -67,13 +67,16 @@ if HOST_NAME == "Desktop-Tim" then
   })
 
   hl.bind("KP_Left", hl.dsp.exec_cmd("playerctl previous"), {
-    description = "Media: Previous"
+    description = "Media: Previous",
+    ignore_mods = true,
   })
   hl.bind("KP_Begin", hl.dsp.exec_cmd("playerctl play-pause"), {
-    description = "Media: Play/Pause"
+    description = "Media: Play/Pause",
+    ignore_mods = true,
   })
   hl.bind("KP_Right", hl.dsp.exec_cmd("playerctl next"), {
-    description = "Media: Next"
+    description = "Media: Next",
+    ignore_mods = true,
   })
 end
 
